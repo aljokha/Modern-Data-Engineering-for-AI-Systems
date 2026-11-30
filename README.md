@@ -60,6 +60,6 @@ PySpark, Delta Lake, dbt, Kafka, Great Expectations, Google Colab.
 - Course: Modern Data Engineering for AI Systems (SDA-DSC-214), SDAIA Academy
 - Instructor: Meead Al-Marri
 - Course materials: [almiyead-rgb/masar-ai-data-engineering-ksu](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu)
-- Student: [Your name]
+- Student: Khalid Aljohar
 
 All data is synthetic and used for teaching only.
