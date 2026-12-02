@@ -1,0 +1,666 @@
+{
+  "artifacts": {
+    "compact_copy": {
+      "commits": [
+        {
+          "path": "sandbox/day03/compact_bb687242c8054f62b00e19828c497df1/_delta_log/00000000000000000000.json",
+          "sha256": "0992b80146abef6105ee30886e7a3f77efb0586906e90ea75bc5ec0c4027f8e4"
+        },
+        {
+          "path": "sandbox/day03/compact_bb687242c8054f62b00e19828c497df1/_delta_log/00000000000000000001.json",
+          "sha256": "e4a435905f6173535d82ee2b6201a0a94ae5d9ff9f84bd6d6e9e572d3147307d"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "sandbox/day03/compact_bb687242c8054f62b00e19828c497df1/part-00000-46803ab5-0d21-4ff2-b6c8-915262b73768-c000.snappy.parquet",
+          "sha256": "90bbb6f3d13d7e7aee99c10d8388cb51bd4f4881fcc21c58dd0a3250b1f4d173"
+        },
+        {
+          "path": "sandbox/day03/compact_bb687242c8054f62b00e19828c497df1/part-00000-67ee6a70-997d-40c4-9cb3-1c27516b59ee-c000.snappy.parquet",
+          "sha256": "7218c875dcd5d783707e3e15e8a8fc22a889caae192cb671f8f65dde332f51a2"
+        },
+        {
+          "path": "sandbox/day03/compact_bb687242c8054f62b00e19828c497df1/part-00001-419cfc84-0d85-49d4-b5c5-6990b68a4bed-c000.snappy.parquet",
+          "sha256": "86f7bfe7530de73680b8d6542cf7d85c42f60a7a6bef8c117f1e29cc319435dd"
+        },
+        {
+          "path": "sandbox/day03/compact_bb687242c8054f62b00e19828c497df1/part-00002-2b63642c-a3e6-42f1-8546-07b01f7dd445-c000.snappy.parquet",
+          "sha256": "f38375fad9b7a3fd4518cd2f615b58b931e52701c82ec0ecdf07afc93a29f470"
+        },
+        {
+          "path": "sandbox/day03/compact_bb687242c8054f62b00e19828c497df1/part-00003-220530af-378a-4892-991d-ca05a74f36c5-c000.snappy.parquet",
+          "sha256": "a2f324757760e5d5bdad2f3d07fc7e081b93c8cf5c718af4b063549721e96420"
+        }
+      ]
+    },
+    "recovery_copy": {
+      "commits": [
+        {
+          "path": "sandbox/day03/recovery_3b35e9e98f5346908c8de41e14ceb272/_delta_log/00000000000000000000.json",
+          "sha256": "4fb754a6a8a7495021b27af257f69e0b4333523ba25d5d244f93c5fe94ecf09a"
+        },
+        {
+          "path": "sandbox/day03/recovery_3b35e9e98f5346908c8de41e14ceb272/_delta_log/00000000000000000001.json",
+          "sha256": "e2a217d6331aa7128006e6dee13f78151d24ad663726ca0df39fcf2b27d6f446"
+        },
+        {
+          "path": "sandbox/day03/recovery_3b35e9e98f5346908c8de41e14ceb272/_delta_log/00000000000000000002.json",
+          "sha256": "25bd394cf982f8d4004d6eaf7466e3a3244152f7295713fbf4c1d109c20e87ab"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "sandbox/day03/recovery_3b35e9e98f5346908c8de41e14ceb272/_delta_log/00000000000000000002.checkpoint.parquet",
+          "sha256": "1f9b48e19659e00d5344e5f99d84692dd5ad6fc1f4605547a972c016080a01a9"
+        },
+        {
+          "path": "sandbox/day03/recovery_3b35e9e98f5346908c8de41e14ceb272/part-00000-454c8539-79e0-454c-91f5-8525b86dbf98-c000.snappy.parquet",
+          "sha256": "1f894b1d7a2654b639a3a87be4099924eba0520442fffd37a84e637b60c3be78"
+        },
+        {
+          "path": "sandbox/day03/recovery_3b35e9e98f5346908c8de41e14ceb272/part-00000-8fa36b6c-f4bc-447c-9baf-65826ff89620-c000.snappy.parquet",
+          "sha256": "77f75531396297dc9bc9202c74b2731d1613abf595a0203f20f2a07594d43910"
+        }
+      ]
+    },
+    "schema_copy": {
+      "commits": [
+        {
+          "path": "sandbox/day03/schema_f93fa3c78f0a4f2c8a4e1c6716681dd2/_delta_log/00000000000000000000.json",
+          "sha256": "1ba5d03929a398de71725b35305859a44fdb5f7e08b4a850ec18edab8d414ba5"
+        },
+        {
+          "path": "sandbox/day03/schema_f93fa3c78f0a4f2c8a4e1c6716681dd2/_delta_log/00000000000000000001.json",
+          "sha256": "f5b72ddf924cc74a0b031938f6c39edf89e3dc6f4644c06856f7196d2596302e"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "sandbox/day03/schema_f93fa3c78f0a4f2c8a4e1c6716681dd2/part-00000-452c04c2-5455-44bd-b2f6-4fe8c92182af-c000.snappy.parquet",
+          "sha256": "6f323589dcc9528ccdd94ade58b5a6537cac4122fcffcc635dc2e1ca41923c7c"
+        },
+        {
+          "path": "sandbox/day03/schema_f93fa3c78f0a4f2c8a4e1c6716681dd2/part-00000-fdef3077-e983-4021-a70a-8843887d09f3-c000.snappy.parquet",
+          "sha256": "8ddfd3750e4ba51b9f525ddac5ba8a2747bff64143d2c1bb6ffaec277dde2966"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "approved_evolution_preserves_business_values": true,
+    "compaction_preserves_values": true,
+    "delete_affects_copy_only": true,
+    "restore_creates_new_commit": true,
+    "trusted_silver_unchanged": true,
+    "unexpected_column_rejected": true,
+    "vacuum_is_non_destructive_dry_run": true
+  },
+  "dataset_manifest_sha256": "20a7e45bed2980b9394c10e8532da3b9f40f614366bb2df26a88610253e768e3",
+  "engine_executed": true,
+  "evolved_rows": 75,
+  "not_proven": [
+    "actual expired-file vacuum deletion",
+    "performance gain",
+    "concurrent writer stress"
+  ],
+  "optimize": {
+    "after": {
+      "numFiles": 1,
+      "sizeInBytes": 12739
+    },
+    "before": {
+      "numFiles": 4,
+      "sizeInBytes": 28486
+    },
+    "metrics": [
+      {
+        "metrics": {
+          "autoCompactParallelismStats": null,
+          "clusteringStats": null,
+          "deletionVectorStats": null,
+          "endTimeMs": 0,
+          "filesAdded": {
+            "avg": 12739.0,
+            "max": 12739,
+            "min": 12739,
+            "totalFiles": 1,
+            "totalSize": 12739
+          },
+          "filesRemoved": {
+            "avg": 7121.5,
+            "max": 7204,
+            "min": 7007,
+            "totalFiles": 4,
+            "totalSize": 28486
+          },
+          "numBatches": 1,
+          "numBins": 1,
+          "numBytesSkippedToReduceWriteAmplification": 0,
+          "numFilesAdded": 1,
+          "numFilesRemoved": 4,
+          "numFilesSkippedToReduceWriteAmplification": 0,
+          "numTableColumns": 15,
+          "numTableColumnsWithStats": 15,
+          "partitionsOptimized": 1,
+          "preserveInsertionOrder": false,
+          "startTimeMs": 1796229244205,
+          "totalClusterParallelism": 2,
+          "totalConsideredFiles": 4,
+          "totalFilesSkipped": 0,
+          "totalScheduledTasks": 0,
+          "zOrderStats": null
+        },
+        "path": "file:/content/masar-project/outputs/day01_bronze_g8tnjx4w/sandbox/day03/compact_bb687242c8054f62b00e19828c497df1"
+      }
+    ],
+    "speedup_claimed": false
+  },
+  "recovery": {
+    "after_delete": {
+      "business_digest": "69ba5ff6a74a120af5b9144d927c1916735fdaf2eaaba2168accc9b1182a2def",
+      "rows": 74,
+      "schema": [
+        [
+          "trip_id",
+          "string"
+        ],
+        [
+          "driver_id",
+          "string"
+        ],
+        [
+          "city",
+          "string"
+        ],
+        [
+          "start_utc",
+          "timestamp"
+        ],
+        [
+          "end_utc",
+          "timestamp"
+        ],
+        [
+          "trip_date_local",
+          "date"
+        ],
+        [
+          "fare_sar",
+          "decimal(12,2)"
+        ],
+        [
+          "distance_km",
+          "decimal(12,2)"
+        ],
+        [
+          "duration_seconds",
+          "bigint"
+        ],
+        [
+          "vehicle_type",
+          "string"
+        ],
+        [
+          "driver_rating",
+          "decimal(3,1)"
+        ],
+        [
+          "source_revision",
+          "int"
+        ],
+        [
+          "_source_file",
+          "string"
+        ],
+        [
+          "_source_sha256",
+          "string"
+        ],
+        [
+          "_payload_hash",
+          "string"
+        ]
+      ],
+      "version": 1
+    },
+    "after_restore": {
+      "business_digest": "1321d375742d806a1f0fef82be9e2862af04f5d18f3a976792a6b1d9aa1b4383",
+      "rows": 75,
+      "schema": [
+        [
+          "trip_id",
+          "string"
+        ],
+        [
+          "driver_id",
+          "string"
+        ],
+        [
+          "city",
+          "string"
+        ],
+        [
+          "start_utc",
+          "timestamp"
+        ],
+        [
+          "end_utc",
+          "timestamp"
+        ],
+        [
+          "trip_date_local",
+          "date"
+        ],
+        [
+          "fare_sar",
+          "decimal(12,2)"
+        ],
+        [
+          "distance_km",
+          "decimal(12,2)"
+        ],
+        [
+          "duration_seconds",
+          "bigint"
+        ],
+        [
+          "vehicle_type",
+          "string"
+        ],
+        [
+          "driver_rating",
+          "decimal(3,1)"
+        ],
+        [
+          "source_revision",
+          "int"
+        ],
+        [
+          "_source_file",
+          "string"
+        ],
+        [
+          "_source_sha256",
+          "string"
+        ],
+        [
+          "_payload_hash",
+          "string"
+        ]
+      ],
+      "version": 2
+    },
+    "before": {
+      "business_digest": "1321d375742d806a1f0fef82be9e2862af04f5d18f3a976792a6b1d9aa1b4383",
+      "rows": 75,
+      "schema": [
+        [
+          "trip_id",
+          "string"
+        ],
+        [
+          "driver_id",
+          "string"
+        ],
+        [
+          "city",
+          "string"
+        ],
+        [
+          "start_utc",
+          "timestamp"
+        ],
+        [
+          "end_utc",
+          "timestamp"
+        ],
+        [
+          "trip_date_local",
+          "date"
+        ],
+        [
+          "fare_sar",
+          "decimal(12,2)"
+        ],
+        [
+          "distance_km",
+          "decimal(12,2)"
+        ],
+        [
+          "duration_seconds",
+          "bigint"
+        ],
+        [
+          "vehicle_type",
+          "string"
+        ],
+        [
+          "driver_rating",
+          "decimal(3,1)"
+        ],
+        [
+          "source_revision",
+          "int"
+        ],
+        [
+          "_source_file",
+          "string"
+        ],
+        [
+          "_source_sha256",
+          "string"
+        ],
+        [
+          "_payload_hash",
+          "string"
+        ]
+      ],
+      "version": 0
+    },
+    "history": [
+      {
+        "clusterId": null,
+        "engineInfo": "Apache-Spark/3.5.8 Delta-Lake/3.3.3",
+        "isBlindAppend": false,
+        "isolationLevel": "Serializable",
+        "job": null,
+        "notebook": null,
+        "operation": "RESTORE",
+        "operationMetrics": {
+          "numOfFilesAfterRestore": "1",
+          "numRemovedFiles": "1",
+          "numRestoredFiles": "1",
+          "removedFilesSize": "12540",
+          "restoredFilesSize": "12733",
+          "tableSizeAfterRestore": "12733"
+        },
+        "operationParameters": {
+          "timestamp": null,
+          "version": "0"
+        },
+        "readVersion": 1,
+        "timestamp": "2026-12-02 16:34:13.864000",
+        "userId": null,
+        "userMetadata": null,
+        "userName": null,
+        "version": 2
+      },
+      {
+        "clusterId": null,
+        "engineInfo": "Apache-Spark/3.5.8 Delta-Lake/3.3.3",
+        "isBlindAppend": false,
+        "isolationLevel": "Serializable",
+        "job": null,
+        "notebook": null,
+        "operation": "DELETE",
+        "operationMetrics": {
+          "executionTimeMs": "1038",
+          "numAddedBytes": "12540",
+          "numAddedChangeFiles": "0",
+          "numAddedFiles": "1",
+          "numCopiedRows": "74",
+          "numDeletedRows": "1",
+          "numDeletionVectorsAdded": "0",
+          "numDeletionVectorsRemoved": "0",
+          "numDeletionVectorsUpdated": "0",
+          "numRemovedBytes": "12733",
+          "numRemovedFiles": "1",
+          "rewriteTimeMs": "394",
+          "scanTimeMs": "643"
+        },
+        "operationParameters": {
+          "predicate": "[\"(trip_id#119837 = SYN_T0001)\"]"
+        },
+        "readVersion": 0,
+        "timestamp": "2026-12-02 16:34:08.446000",
+        "userId": null,
+        "userMetadata": null,
+        "userName": null,
+        "version": 1
+      },
+      {
+        "clusterId": null,
+        "engineInfo": "Apache-Spark/3.5.8 Delta-Lake/3.3.3",
+        "isBlindAppend": true,
+        "isolationLevel": "Serializable",
+        "job": null,
+        "notebook": null,
+        "operation": "WRITE",
+        "operationMetrics": {
+          "numFiles": "1",
+          "numOutputBytes": "12733",
+          "numOutputRows": "75"
+        },
+        "operationParameters": {
+          "mode": "ErrorIfExists",
+          "partitionBy": "[]"
+        },
+        "readVersion": null,
+        "timestamp": "2026-12-02 16:34:05.728000",
+        "userId": null,
+        "userMetadata": null,
+        "userName": null,
+        "version": 0
+      }
+    ]
+  },
+  "run_id": "3fc6655a9a204f16a154b2dfe7c57bae",
+  "schema_rejection": {
+    "after": {
+      "business_digest": "9ed273a9cce59d6b26d3e82ab9db7474a6c3d5900e953fe25afabef9f2105ce2",
+      "rows": 74,
+      "schema": [
+        [
+          "trip_id",
+          "string"
+        ],
+        [
+          "driver_id",
+          "string"
+        ],
+        [
+          "city",
+          "string"
+        ],
+        [
+          "start_utc",
+          "timestamp"
+        ],
+        [
+          "end_utc",
+          "timestamp"
+        ],
+        [
+          "trip_date_local",
+          "date"
+        ],
+        [
+          "fare_sar",
+          "decimal(12,2)"
+        ],
+        [
+          "distance_km",
+          "decimal(12,2)"
+        ],
+        [
+          "duration_seconds",
+          "bigint"
+        ],
+        [
+          "vehicle_type",
+          "string"
+        ],
+        [
+          "driver_rating",
+          "decimal(3,1)"
+        ],
+        [
+          "source_revision",
+          "int"
+        ],
+        [
+          "_source_file",
+          "string"
+        ],
+        [
+          "_source_sha256",
+          "string"
+        ],
+        [
+          "_payload_hash",
+          "string"
+        ]
+      ],
+      "version": 0
+    },
+    "before": {
+      "business_digest": "9ed273a9cce59d6b26d3e82ab9db7474a6c3d5900e953fe25afabef9f2105ce2",
+      "rows": 74,
+      "schema": [
+        [
+          "trip_id",
+          "string"
+        ],
+        [
+          "driver_id",
+          "string"
+        ],
+        [
+          "city",
+          "string"
+        ],
+        [
+          "start_utc",
+          "timestamp"
+        ],
+        [
+          "end_utc",
+          "timestamp"
+        ],
+        [
+          "trip_date_local",
+          "date"
+        ],
+        [
+          "fare_sar",
+          "decimal(12,2)"
+        ],
+        [
+          "distance_km",
+          "decimal(12,2)"
+        ],
+        [
+          "duration_seconds",
+          "bigint"
+        ],
+        [
+          "vehicle_type",
+          "string"
+        ],
+        [
+          "driver_rating",
+          "decimal(3,1)"
+        ],
+        [
+          "source_revision",
+          "int"
+        ],
+        [
+          "_source_file",
+          "string"
+        ],
+        [
+          "_source_sha256",
+          "string"
+        ],
+        [
+          "_payload_hash",
+          "string"
+        ]
+      ],
+      "version": 0
+    },
+    "committed_table_unchanged": true,
+    "exception_type": "AnalysisException",
+    "kind": "schema",
+    "message_excerpt": "[_LEGACY_ERROR_TEMP_DELTA_0007] A schema mismatch detected when writing to the Delta table (Table ID: 8f1ecb60-cc8e-4d1f-867c-f89bc096901d).\nTo enable schema migration using DataFrameWriter or DataStreamWriter, please set:\n'.option(\"mergeSchema\", \"true\")'.\nFor other operations, set the session configuration\nspark.databricks.delta.schema.autoMerge.enabled to \"true\". See the documentation\nspecific to the operation for details.\n\nTable schema:\nroot\n-- trip_id: string (nullable = true)\n-- driver_id: "
+  },
+  "scope": "DAY03_MAINTENANCE_ENGINE",
+  "spark_version": "3.5.8",
+  "surcharge_nonnull_rows": 1,
+  "surcharge_null_rows": 74,
+  "trusted_silver": {
+    "business_digest": "1321d375742d806a1f0fef82be9e2862af04f5d18f3a976792a6b1d9aa1b4383",
+    "rows": 75,
+    "schema": [
+      [
+        "trip_id",
+        "string"
+      ],
+      [
+        "driver_id",
+        "string"
+      ],
+      [
+        "city",
+        "string"
+      ],
+      [
+        "start_utc",
+        "timestamp"
+      ],
+      [
+        "end_utc",
+        "timestamp"
+      ],
+      [
+        "trip_date_local",
+        "date"
+      ],
+      [
+        "fare_sar",
+        "decimal(12,2)"
+      ],
+      [
+        "distance_km",
+        "decimal(12,2)"
+      ],
+      [
+        "duration_seconds",
+        "bigint"
+      ],
+      [
+        "vehicle_type",
+        "string"
+      ],
+      [
+        "driver_rating",
+        "decimal(3,1)"
+      ],
+      [
+        "source_revision",
+        "int"
+      ],
+      [
+        "_source_file",
+        "string"
+      ],
+      [
+        "_source_sha256",
+        "string"
+      ],
+      [
+        "_payload_hash",
+        "string"
+      ]
+    ],
+    "version": 4
+  },
+  "vacuum": {
+    "candidates": [],
+    "dry_run_only": true,
+    "files_deleted_by_vacuum": 0,
+    "retention_hours": 168
+  }
+}
