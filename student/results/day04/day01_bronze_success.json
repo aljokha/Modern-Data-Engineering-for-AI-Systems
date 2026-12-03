@@ -1,6 +1,6 @@
 {
-  "bronze_report_sha256": "346a19899d9c79e938bd7b7a603c395e73aa594576e832a7379dc1db0438e08b",
+  "bronze_report_sha256": "261e1cb40ce6f20848abb6857e7980557fa1f75d473ca0639b3482041d2e5f56",
   "meaning": "Last successful Bronze run; not full-course approval",
-  "run_id": "6fa7e6c8d93040fb974d6a13a7608c5f",
-  "workspace": "outputs/day01_bronze_g8tnjx4w"
+  "run_id": "44947d41af234d83a778ec0f3950375e",
+  "workspace": "outputs/day01_bronze_7cfg6z1k"
 }
