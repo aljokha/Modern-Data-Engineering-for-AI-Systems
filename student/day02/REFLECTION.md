@@ -10,7 +10,7 @@ No. Silver should remain at 75 trips. The merge uses trip_id as the business key
 
 ## Evidence from repository run
 
-Repository evidence: student/results/day04/day01_bronze_g8tnjx4w/reports/day02_expected_vs_actual.json and the Day 2 replay build reports listed in student/results/day04/export.json. student/results/day04/day01_metrics.json records 75 Silver trips and dbt phase counts of 72, 72, 75, 75 for base, rerun, late, and late replay.
+Repository evidence: student/results/day05/day01_bronze_7cfg6z1k/reports/day02_expected_vs_actual.json and the Day 2 replay build reports listed in student/results/day05/export.json. student/results/day05/day01_metrics.json records 75 Silver trips and dbt phase counts of 72, 72, 75, 75 for base, rerun, late, and late replay.
 
 ## What I corrected after discussion
 
