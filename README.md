@@ -1,8 +1,8 @@
 # Masar Mini-Lakehouse
 
-A five-day, end-to-end data engineering project for **Modern Data Engineering for AI Systems (SDA-DSC-214)**. It turns repeated, late and corrected transport deliveries into traceable, quality-checked data products for BI and AI.
+An end-to-end data engineering project that turns repeated, late and corrected transport deliveries into traceable, quality-checked products for BI and AI.
 
-**Project:** Individual learning project · **Dataset:** MASAR_SMALL_V1 (synthetic) · **Runtime:** Google Colab CPU
+**Developer:** Khalid Aljohar · **Project type:** Individual course project · **Dataset:** MASAR_SMALL_V1 (synthetic)
 
 [![Open the Day 5 notebook in Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aljokha/Modern-Data-Engineering-for-AI-Systems/blob/main/day05/STUDENT.ipynb)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -10,13 +10,34 @@ A five-day, end-to-end data engineering project for **Modern Data Engineering fo
 ![Delta Lake 3.3.3](https://img.shields.io/badge/Delta_Lake-3.3.3-1B6AC9)
 ![Course project](https://img.shields.io/badge/Course_project-5_days-2EA44F)
 
+**Explore:** [Full project report](student/PROJECT_README.md) · [Run metrics](student/results/day05/day05_metrics.json) · [Daily reflections](student/)
+
+## Project preview
+
+```mermaid
+flowchart LR
+  A[Fixed synthetic trip, driver and GPS files] --> B[Bronze Delta receipts with provenance]
+  B --> C[Spark and Delta typed, deduplicated, revision-aware Silver]
+  C --> D[dbt staging, tests and marts]
+  C --> E[Kafka GPS producer and checkpointed Spark consumer]
+  E --> F[Event Delta table keyed by event_id]
+  C --> G[Great Expectations candidate gate and quarantine]
+  D --> H[Gold aggregates]
+  F --> H
+  H --> I[BI dimensions and trip facts]
+  H --> J[AI zone/hour features and future labels]
+  I --> K[CSV release and recovery exercise]
+  J --> K
+  K --> L[GitHub evidence and Drive handoff]
+```
+
+*End-to-end path from the fixed teaching dataset to recoverable BI and AI releases.*
+
 ## Project overview
 
-Masar is a fictional transport company. Repeated file deliveries can inflate trip counts, late arrivals can make reports incomplete, and fare revisions can make downstream totals disagree. This project preserves receipt history, resolves business records idempotently, validates candidate data before promotion, and serves distinct products for analysts and AI feature consumers.
+Masar is a fictional transport company. Repeated file deliveries can inflate trip counts, late arrivals can make reports incomplete, and fare revisions can make downstream totals disagree. The project preserves receipt history, resolves business records idempotently, validates candidate data before promotion, and serves distinct products for analysts and AI feature consumers.
 
-The submitted notebook and evidence cover the course labs from raw source inspection through a recoverable final release. The full assessment write-up is in [student/PROJECT_README.md](student/PROJECT_README.md).
-
-## Results at a glance
+## Key results
 
 | Stage | Observed result |
 |---|---|
@@ -37,38 +58,9 @@ The submitted notebook and evidence cover the course labs from raw source inspec
 | Riyadh | 25 | SAR 585.00 |
 | **Total** | **75** | **SAR 1,880.60** |
 
-The 75 BI rows and 3 AI feature rows have different grains. A BI fact represents one trip; an AI feature represents a zone and prediction-hour window. The three future labels are unobserved, not zero or missing trips.
+The BI fact grain is one trip. An AI feature row represents a zone and prediction-hour window. The three AI rows do not indicate missing trips, and the three future labels remain unobserved.
 
-Run evidence: [Day 5 metrics](student/results/day05/day05_metrics.json) · [serving checks](student/results/day05/day01_bronze_7cfg6z1k/reports/day05_serving_latest.json) · [recovery checks](student/results/day05/day01_bronze_7cfg6z1k/reports/day05_recovery.json).
-
-## Data architecture
-
-```mermaid
-flowchart LR
-  A[Fixed synthetic trip, driver and GPS files] --> B[Bronze Delta receipts with provenance]
-  B --> C[Spark and Delta typed, deduplicated, revision-aware Silver]
-  C --> D[dbt staging, tests and marts]
-  C --> E[Kafka GPS producer and checkpointed Spark consumer]
-  E --> F[Event Delta table keyed by event_id]
-  C --> G[Great Expectations candidate gate and quarantine]
-  D --> H[Gold aggregates]
-  F --> H
-  H --> I[BI dimensions and trip facts]
-  H --> J[AI zone/hour features and future labels]
-  I --> K[CSV release]
-  J --> K
-  K --> L[GitHub evidence and Drive handoff]
-```
-
-| Layer | Role |
-|---|---|
-| Bronze | Immutable delivery receipts and source lineage |
-| Silver | Typed, deduplicated trip and event records with revision-aware updates |
-| Gold | Aggregates with explicit reporting grains |
-| BI | Trip facts and date, driver and zone dimensions |
-| AI | Time-aware zone/hour features and labels, preserving unknown future targets |
-
-Spark and Delta implement the lakehouse transformations. dbt supplies repeatable SQL models and tests. Kafka carries GPS events into checkpointed Spark Structured Streaming. Great Expectations and native checks prevent a failing candidate from being promoted. Drive stores daily handoff ZIPs; GitHub stores notebooks, notes and exported synthetic results.
+**Evidence:** [Day 5 metrics](student/results/day05/day05_metrics.json) · [serving checks](student/results/day05/day01_bronze_7cfg6z1k/reports/day05_serving_latest.json) · [recovery checks](student/results/day05/day01_bronze_7cfg6z1k/reports/day05_recovery.json).
 
 ## Technical workflow
 
@@ -80,20 +72,11 @@ Spark and Delta implement the lakehouse transformations. dbt supplies repeatable
 6. Validate candidate data, quarantine invalid rows with reasons, then revalidate a clean replacement.
 7. Build Gold, BI and AI products, export a release and exercise failure recovery.
 
-## Run the notebooks
-
-Open the five notebooks in order: [Day 1](day01/STUDENT.ipynb) · [Day 2](day02/STUDENT.ipynb) · [Day 3](day03/STUDENT.ipynb) · [Day 4](day04/STUDENT.ipynb) · [Day 5](day05/STUDENT.ipynb).
-
-- Use the documented Colab CPU runtime with Python 3.12 and Java 17. The saved preflight observed Python 3.12.13, PySpark 3.5.8, Delta Spark 3.3.3, dbt Core 1.9.8, dbt-spark 1.9.1 and Great Expectations 1.7.0.
-- Continue each day from the preceding handoff. The cumulative notebook includes earlier-day material; run only the current day's section once the previous state is present.
-- Keep handoff archives in MyDrive/Masar_Project. If the local workspace is absent, restore the previous day's handoff with the notebook helper before continuing.
-- Run the final save cell after the lab. Use the notebook's Colab/GitHub save flow for the executed notebook and upload the generated GitHub bundle for student notes and evidence.
-
-## Repository contents
+## Repository structure
 
 ```text
 Modern-Data-Engineering-for-AI-Systems/
-├── day01/ ... day05/     Executed student notebooks
+├── day01/ ... day05/     Student notebooks
 ├── day02/dbt/            dbt project, models and tests
 └── student/
     ├── dayNN/            Lab notes and daily reflections
@@ -101,22 +84,50 @@ Modern-Data-Engineering-for-AI-Systems/
     ├── BENCHMARKS.md     Local scan measurements and limits
     ├── DECISIONS.md      Architecture and cost decision
     ├── GOVERNANCE.md     Lineage, access and retention notes
-    └── PROJECT_README.md Assessment evidence and full project report
+    └── PROJECT_README.md Assessment evidence and full report
 ```
 
-## Assessment and evidence
+## Quick start
+
+1. Open [Day 1 in Colab](https://colab.research.google.com/github/aljokha/Modern-Data-Engineering-for-AI-Systems/blob/main/day01/STUDENT.ipynb) and work through the five notebooks in order: [Day 1](day01/STUDENT.ipynb) · [Day 2](day02/STUDENT.ipynb) · [Day 3](day03/STUDENT.ipynb) · [Day 4](day04/STUDENT.ipynb) · [Day 5](day05/STUDENT.ipynb).
+2. Select a Colab CPU runtime with Python 3.12 and Java 17. Run notebook cells in order for the current day.
+3. Continue from the previous day's handoff. The cumulative notebook includes earlier sections; run only the current day's section once its required state is present. If the project workspace is missing, restore the previous handoff ZIP from MyDrive/Masar_Project.
+4. Run the final save cell. Save the executed notebook to GitHub and upload the generated GitHub bundle for student notes and evidence.
+
+To browse or clone the repository locally:
+
+```bash
+git clone https://github.com/aljokha/Modern-Data-Engineering-for-AI-Systems.git
+cd Modern-Data-Engineering-for-AI-Systems
+```
+
+The course notebook setup fetches the course source code and fixed dataset separately. The exact upstream source commit was not recorded in the saved run.
+
+## Data and technology
+
+| Component | Used in this project |
+|---|---|
+| Dataset | MASAR_SMALL_V1 synthetic fixture: 72 base trips, 6 drivers, 216 base GPS events |
+| Runtime | Colab CPU; Python 3.12.13; Java 17 |
+| Lakehouse | PySpark 3.5.8 and Delta Spark 3.3.3 |
+| Transformations | dbt Core 1.9.8 and dbt-spark 1.9.1 |
+| Streaming | Kafka producer/consumer with checkpointed Spark Structured Streaming |
+| Quality | Great Expectations 1.7.0 plus native schema, key and reconciliation checks |
+| Dataset manifest | SHA-256: 20a7e45bed2980b9394c10e8532da3b9f40f614366bb2df26a88610253e768e3 |
+
+## Assessment evidence
 
 - [Full project write-up](student/PROJECT_README.md)
-- [Daily reflections](student/day01/REFLECTION.md) · [Day 2](student/day02/REFLECTION.md) · [Day 3](student/day03/REFLECTION.md) · [Day 4](student/day04/REFLECTION.md) · [Day 5](student/day05/REFLECTION.md)
+- Daily reflections: [Day 1](student/day01/REFLECTION.md) · [Day 2](student/day02/REFLECTION.md) · [Day 3](student/day03/REFLECTION.md) · [Day 4](student/day04/REFLECTION.md) · [Day 5](student/day05/REFLECTION.md)
 - [Benchmark evidence](student/BENCHMARKS.md) · [Architecture decisions](student/DECISIONS.md) · [Governance notes](student/GOVERNANCE.md)
 - [Course assessment rubric](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/assessment/RUBRIC.md)
 
-## Cost and limitations
+## Interpretation and limitations
 
-For the assumed two-hour daily batch schedule, the teaching cost model estimates 1,460 hypothetical TU/month for always-on compute and 185 TU/month for scheduled compute. TU is not currency or a cloud quote. The benchmark uses only 72 synthetic rows on local CPU/storage; it cannot establish cloud cost, production scale or a guaranteed speed-up.
+The benchmark uses only 72 synthetic rows on local CPU/storage. It cannot establish cloud cost, production scale or guaranteed speed-up. The cost comparison uses hypothetical teaching units, not a provider quote.
 
-The recovery exercise ran in the same Spark session, not an independent fresh environment. The future AI labels remain UNOBSERVED; this project does not claim future demand, model training or model accuracy. Production access controls and retention/erasure policies are documented as design recommendations, not deployed controls.
+The recovery exercise ran in the same Spark session, not an independent fresh environment. Future AI labels remain UNOBSERVED; the project does not claim future demand, model training or model accuracy. Production access controls and retention/erasure policies are documented as design recommendations, not deployed controls. The project has not been independently graded.
 
-## Credits
+## Training-program attribution
 
 Developed for **Modern Data Engineering for AI Systems (SDA-DSC-214)** using course materials by **Meaad Al-Marri** and [SDAIA Academy](https://github.com/SDAIAAcademy). Course source: [Masar AI Data Engineering](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu). All project data is synthetic and used for teaching only.
